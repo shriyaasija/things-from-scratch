@@ -1,0 +1,11 @@
+[project]
+name = "ml-from-scratch"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+# importlib mode so every folder can have its own tests/test_*.py without name clashes
+addopts = "--import-mode=importlib -q"
+# repo root on the path, so every paper folder is importable: `from micrograd import Value`
+pythonpath = ["."]
+norecursedirs = [".*", "_template", "venv", ".venv", "data", "results"]
